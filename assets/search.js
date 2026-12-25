@@ -9,10 +9,33 @@
   // 检索只在首页启用：文章页 / 资料页不得弹出检索面板遮挡阅读。
   var _p = location.pathname;
   if (!/(^|\/)index\.html$/.test(_p) && _p !== "/" && !/\/$/.test(_p)) return;
+  var SELF = (document.currentScript && document.currentScript.src) || "";
   var IDX = window.FJ_SEARCH || { items: [], topics: [] };
   /* 英译表按需加载：这里每次现取，词典晚到（idle 时载入）也能立刻生效 */
   function ENM() { return window.FJ_EN || {}; }
   var ITEMS = IDX.items || [];
+  var idxLoading = null;
+  /* 检索索引（~60KB）改为打开检索面板时才载入，首屏不再下载 */
+  function loadIdx(cb) {
+    if (window.FJ_SEARCH) {
+      IDX = window.FJ_SEARCH; ITEMS = IDX.items || [];
+      buildHay(); cb(); return;
+    }
+    if (idxLoading) { idxLoading.then(cb); return; }
+    var base = SELF && /\/assets\//.test(SELF) ? SELF.slice(0, SELF.lastIndexOf("/") + 1) : "assets/";
+    idxLoading = new Promise(function (resolve) {
+      var s = document.createElement("script");
+      s.src = base + "search-index.js?v=33";
+      s.async = true;
+      s.onload = function () {
+        IDX = window.FJ_SEARCH || { items: [], topics: [] };
+        ITEMS = IDX.items || [];
+        buildHay(); resolve();
+      };
+      s.onerror = function () { idxLoading = null; resolve(); };
+      document.head.appendChild(s);
+    }).then(cb);
+  }
   var LABEL = {
     article: { zh: "文章", en: "Article" },
     album:   { zh: "合集", en: "Collection" },
@@ -175,8 +198,14 @@
     if (!overlay) return;
     overlay.hidden = false;
     document.body.classList.add("fs-open");
-    setTimeout(function () { input.focus(); }, 30);
-    render(input.value);
+    if (!window.FJ_SEARCH) {
+      list.innerHTML = '<div class="fs-empty">正在载入检索索引…</div>';
+    }
+    loadIdx(function () {
+      renderChips();
+      render(input.value);
+      setTimeout(function () { if (input) input.focus(); }, 30);
+    });
   }
   function close() {
     if (!overlay) return;

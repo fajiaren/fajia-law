@@ -163,6 +163,11 @@
       btn.addEventListener("click", function () {
         lang = (lang === "zh") ? "en" : "zh";
         localStorage.setItem(KEY, lang);
+        // 地址里带 ?lang= 时要先去掉，否则重载后又被查询参数覆盖回原语言
+        try {
+          var u = new URL(location.href);
+          if (u.searchParams.has("lang")) { u.searchParams.delete("lang"); location.replace(u.href); return; }
+        } catch (e) { }
         location.reload();               // reload 保证 DOM 文本干净还原
       });
       document.body.appendChild(btn);

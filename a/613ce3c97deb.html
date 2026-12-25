@@ -21,20 +21,24 @@
 <link rel="canonical" href="https://fajiaren.github.io/fajia-law/a/613ce3c97deb.html">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"《法家人》｜2026新年贺词暨2025年度刊汇","description":"丙午年，贺：“银蛇隐去千山雪，金马踏来万里春。忆往昔,秦汉风骨,魏晋风流,皆入胸襟成丘壑;看今朝,案无积卷,心有余闲,且骑骏马趁芳华;祝诸君：身如松柏，岁岁长安；业如奔马，日日新篇。2026，万事胜意，喜乐无边！”202","author":{"@type":"Person","name":"王天豪"},"datePublished":"2026-02-14","dateModified":"2026-02-14","mainEntityOfPage":"https://fajiaren.github.io/fajia-law/a/613ce3c97deb.html","image":"https://fajiaren.github.io/fajia-law/assets/img/og-cover.jpg","publisher":{"@type":"Organization","name":"法家人 · 王天豪律师"},"inLanguage":"zh-CN"}</script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/theme19.css?v=20">
-<link rel="stylesheet" href="../assets/article.css?v=20">
+<link rel="stylesheet" href="../assets/article.bundle.css?v=23">
 <script>
-/* 英译表按需加载：中文阅读不下载这份 ~300KB 的词典；切到英文会整页重载，那时才取。*/
+/* 英译表 / i18n 词典按需加载：中文阅读都不下载；切到英文时整页重载再取。
+   中文页面只挂一个轻量的语言切换按钮（lang-lazy.js）。*/
 (function () {
   var en = false;
   try {
     en = localStorage.getItem("fj-lang") === "en" || /[?&]lang=en/.test(location.search);
   } catch (e) { }
-  if (en) document.write('<script src="../assets/en-map.js?v=21"><\/script>');
+  if (en) {
+    document.write('<script src="../assets/en-map.js?v=22"><\/script><script src="../assets/i18n-data.js?v=38"><\/script><script src="../assets/i18n.js?v=32"><\/script>');
+  } else {
+    var ls = document.createElement("script");
+    ls.src = "../assets/lang-lazy.js?v=1"; ls.defer = true;
+    document.head.appendChild(ls);
+  }
 })();
 </script>
-<script src="../assets/i18n-data.js?v=20" defer></script>
-<script src="../assets/i18n.js?v=20" defer></script>
 </head>
 <body>
 

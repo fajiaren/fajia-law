@@ -21,14 +21,14 @@
   object-fit: cover;
 }
 
-/* 01 关于网站：配图置于标题区右下方，小巧精致 */
+/* 01 关于网站：独立一列居中，不再浮动挤压标题与引文宽度 */
 .ui-art-about {
-  float: right;
-  width: clamp(130px, 15vw, 200px);
-  margin: 14px 0 10px 24px;
+  width: 100%;
+  margin: 6px 0 0;
+  align-self: center;
   transform: rotate(1.5deg);
 }
-.ui-art-about img { border-radius: 6px; }
+.ui-art-about img { border-radius: 8px; }
 
 /* 03 服务与业绩：左浮动于导语区旁 */
 .ui-art-service {
@@ -46,19 +46,31 @@
   transform: rotate(1deg);
 }
 
-/* 窄屏：缩小或改为居中展示，避免挤压文字 */
-@media (max-width: 900px) {
-  .ui-art-about,
-  .ui-art-service,
-  .ui-art-academy {
-    float: none;
-    width: min(72%, 280px);
-    margin: 18px auto 22px;
-    transform: none;
+/* 窄屏：缩成右上角小插图，与标题/导语并排，不再独占半屏 */
+@media (max-width: 1080px) {
+  .ui-art-about {
+    justify-self: center;
+    width: min(44%, 190px);
+    margin: 2px 0 6px;
+    transform: rotate(1deg);
   }
 }
-@media (max-width: 560px) {
-  .ui-art-about,
+@media (max-width: 900px) {
   .ui-art-service,
-  .ui-art-academy { width: 82%; }
+  .ui-art-academy {
+    float: right;
+    width: min(38%, 190px);
+    margin: 6px 0 12px 18px;
+    transform: none;
+  }
+  .ui-art-service img,
+  .ui-art-academy img { border-radius: 8px; }
+}
+@media (max-width: 560px) {
+  .ui-art-service,
+  .ui-art-academy {
+    width: 40%;
+    max-width: 160px;
+    margin: 4px 0 10px 14px;
+  }
 }

@@ -435,8 +435,8 @@ h2, h3, h4 { color: var(--ink); margin: 0; font-weight: 500; }
 /* ---------- 关于网站 ---------- */
 .about-top {
   display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  gap: clamp(30px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1.04fr) clamp(150px, 13.5vw, 188px) minmax(0, 0.92fr);
+  gap: clamp(22px, 3vw, 44px);
   align-items: start;
 }
 .quote {
@@ -1886,7 +1886,8 @@ body.page-body { overflow-x: hidden; }
   font-size: clamp(15px, 1.35vw, 16.5px);
   line-height: 1.9;
   color: var(--ink-2);
-  max-width: 40ch;
+  max-width: none;
+  text-wrap: pretty;
 }
 .about-facts {
   display: grid;
@@ -3428,4 +3429,55 @@ video.res-media { height: auto; max-height: 150px; background: #0E2C28; }
 .focus-more:hover { border-color: var(--pine); }
 @media (max-width: 900px) {
   .case-grid { grid-template-columns: 1fr; }
+}
+
+
+/* ==========================================================================
+   手机端：典型业绩折叠（默认收起，点击展开）；桌面端不显示按钮
+   ========================================================================== */
+.cred-toggle { display: none; }
+@media (max-width: 640px) {
+  .cred-toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    width: 100%;
+    margin: 12px 0 4px;
+    padding: 13px 14px;
+    background: #fff;
+    border: 1px solid var(--line-2);
+    border-radius: 3px;
+    color: var(--pine);
+    font: inherit;
+    font-size: 13.5px;
+    letter-spacing: .04em;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cred-toggle .ct-t {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+  .cred-toggle .ct-t::after {
+    content: "＋";
+    font-family: var(--mono);
+    font-weight: 400;
+    color: var(--brass);
+    font-size: 15px;
+    line-height: 1;
+  }
+  .cred-wrap:not(.is-collapsed) .cred-toggle .ct-t::after { content: "－"; }
+  .cred-toggle em {
+    font-style: normal;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--ink-4);
+    line-height: 1.65;
+  }
+  .cred-wrap.is-collapsed .cred-grid { display: none; }
+  .cred-wrap:not(.is-collapsed) { padding-bottom: 4px; }
 }

@@ -35,13 +35,8 @@
   } catch (e) { }
 })();
 </script>
-<link rel="stylesheet" href="assets/style.css?v=44">
-<link rel="stylesheet" href="assets/v19.css?v=37">
-<link rel="stylesheet" href="assets/search.css?v=37">
-<link rel="stylesheet" href="assets/v22.css?v=38">
 <link rel="preload" as="image" href="assets/img/themis.webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/intro.css?v=41">
-<link rel="stylesheet" href="assets/ui-art.css?v=1">
+<link rel="stylesheet" href="assets/site.css?v=45">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -55,8 +50,8 @@
 }
 </script>
 <script>
-/* 英译表按需加载：中文界面不必先下载这份 ~300KB 词典，改在空闲时段取；
-   已选英文或 ?lang=en 时同步载入，保证首屏就是英文。*/
+/* 英译表按需加载：中文界面完全不下载这份 ~300KB 词典；
+   已选英文或 ?lang=en 时才同步载入，保证英文首屏完整。*/
 (function () {
   var en = false;
   try { en = localStorage.getItem("fj-lang") === "en" || /[?&]lang=en/.test(location.search); } catch (e) { }
@@ -73,15 +68,26 @@
   }
   window.fjLoadEN = load;
   if (en) document.write('<script src="assets/en-map.js?v=20261122"><\/script>');
-  else if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 3200 });
-  else window.addEventListener("load", function () { setTimeout(load, 2000); });
+  /* 中文界面不预取这份 ~300KB 词典：切到 EN 重载时才加载 */
 })();
 </script>
 <script src="assets/intro.js?v=7" defer></script>
-<script src="assets/search-index.js?v=32" defer></script>
-<script src="assets/i18n-data.js?v=36" defer></script>
-<script src="assets/i18n.js?v=30" defer></script>
-<script src="assets/search.js?v=32" defer></script>
+<script src="assets/search.js?v=33" defer></script>
+<script>
+/* 中文界面不预载 i18n 词典（i18n-data.js）与脚本（i18n.js），只挂一个轻量的切换按钮；
+   英文界面（已选 EN 或 ?lang=en）才在首屏载入，避免中文访客白下载。 */
+(function () {
+  var en = false;
+  try { en = localStorage.getItem("fj-lang") === "en" || /[?&]lang=en/.test(location.search); } catch (e) { }
+  if (en) {
+    document.write('<script src="assets/i18n-data.js?v=38"><\/script><script src="assets/i18n.js?v=32"><\/script>');
+  } else {
+    var s = document.createElement("script");
+    s.src = "assets/lang-lazy.js?v=1"; s.defer = true;
+    document.head.appendChild(s);
+  }
+})();
+</script>
 </head>
 <body class="page-body">
 
@@ -229,12 +235,13 @@
           <div class="about-top">
             <div class="about-lead">
               <p class="kicker"><span class="num">01</span> 关于网站</p>
-              <figure class="ui-art ui-art-about" aria-hidden="true"><img src="assets/img/art-about.webp" alt="" width="720" height="720" loading="lazy" decoding="async"></figure>
               <h2 class="h2">一个可以自查、<br><em>能直接用</em>的知识库</h2>
               <p class="about-quote">
                 只回答你真正关心的问题：这事怎么定性、第一步做什么、这句话写进合同有什么后果。
               </p>
             </div>
+
+              <figure class="ui-art ui-art-about" aria-hidden="true"><img src="assets/img/art-about.webp" alt="" width="720" height="720" loading="lazy" decoding="async"></figure>
 
             <div class="about-copy">
               <p>
@@ -534,7 +541,8 @@
             <i class="line" aria-hidden="true"></i>
           </div>
 
-          <div class="cred-grid">
+          <div class="cred-wrap" id="cred-wrap">
+          <div class="cred-grid" id="cred-grid">
             <div class="cred-col">
               <h4>民事诉讼 <span>08</span></h4>
               <ol>
@@ -575,6 +583,8 @@
                 <li><b>杭州市党群服务中心 · 驻点公益律师</b><em>2025 起 · 面向市民提供常驻公益咨询</em></li>
               </ol>
             </div>
+          </div>
+          <button class="cred-toggle" id="cred-toggle" type="button" aria-expanded="false" aria-controls="cred-grid"><span class="ct-t">展开全部业绩</span><em>共 23 项 · 民事诉讼 8 / 商事与涉外 9 / 公益服务 6</em></button>
           </div>
 
           <div class="blk-head">
@@ -1084,8 +1094,8 @@
 </aside>
 <span class="dots-hint" aria-hidden="true">向下滚动阅读</span>
 
-<script src="data.js?v=37"></script>
+<script src="data.js?v=38"></script>
 <script src="assets/library.js?v=32"></script>
-<script src="assets/app.js?v=34"></script>
+<script src="assets/app.js?v=36"></script>
 </body>
 </html>

@@ -15,6 +15,8 @@
     /* 留言接收接口（选填）。留空则使用邮件方式。
        支持任意接受 JSON POST 的地址，例如 "https://formspree.io/f/xxxxxxx" */
     messageEndpoint: "",
+    /* 留言转发层：公开站跨域写入云库 messages 表（服务端转发，不含密钥） */
+    relayEndpoint: "https://fajia-msg-relay.app.workbuddy.host/message?sharecode=ELU3SCIT42",
     portraitKey: "fajia.portrait.v1"
   };
 
@@ -684,6 +686,25 @@
       var text = "称呼：" + name + "\n联系方式：" + contact + "\n\n" + body + "\n\n—— 来自 fajia 网站留言";
       return "mailto:" + SITE.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
     }
+    /* 经转发层写入云库：失败/超时返回 false，由上层回退邮件通道 */
+    function relaySend(url, payload) {
+      return new Promise(function (resolve) {
+        var ctl = window.AbortController ? new AbortController() : null;
+        var done = false;
+        function fin(v) { if (done) return; done = true; clearTimeout(timer); resolve(v); }
+        var timer = setTimeout(function () { if (ctl) try { ctl.abort(); } catch (e) { } fin(false); }, 8000);
+        fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: ctl ? ctl.signal : undefined
+        }).then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            fin(!!(r.ok && j && j.ok));
+          });
+        }).catch(function () { fin(false); });
+      });
+    }
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -696,13 +717,25 @@
         return;
       }
 
+      var relay = window.FAJIA_MESSAGE_RELAY || SITE.relayEndpoint;
       var endpoint = window.FAJIA_MESSAGE_ENDPOINT || SITE.messageEndpoint;
-      if (endpoint) {
-        say("warn", "正在发送…");
-        // 来源标记：按域名区分公开站 / 学员站，收件箱标题即可分辨
-        var siteLabel = /github\.io/i.test(location.hostname) ? "公开站"
-          : (/workbuddy/i.test(location.hostname) ? "学员站" : "本站");
-        fetch(endpoint, {
+      // 来源标记：按域名区分公开站 / 学员站，收件箱标题即可分辨
+      var siteLabel = /github\.io/i.test(location.hostname) ? "公开站"
+        : (/workbuddy/i.test(location.hostname) ? "学员站" : "本站");
+      var btn = form.querySelector('button[type="submit"]');
+      var fallbackDone = false;
+
+      function unlock() { if (btn) btn.disabled = false; }
+      function succeed() {
+        unlock();
+        form.reset();
+        say("ok", "已收到留言，通常 1–2 个工作日内回复。如情况紧急，可直接致电 " + SITE.phone + "。");
+      }
+
+      /* 邮件通道：即时提醒站长；转发层/云库不可用时也是兜底 */
+      function notifyByMail() {
+        if (!endpoint) return Promise.resolve(false);
+        return fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
@@ -710,24 +743,70 @@
             site: siteLabel,
             _subject: "【法家人·" + siteLabel + "留言】" + name
           })
-        }).then(function (r) {
-          if (!r.ok) throw new Error("bad status");
-          form.reset();
-          say("ok", "已收到，我会尽快回复你。如情况紧急，可直接致电 " + SITE.phone + "。");
-        }).catch(function () {
-          say("warn", "发送失败，请改用邮件：<a href=\"" + mailto(name, contact, body) +
-            '" style="text-decoration:underline">' + SITE.email + "</a>");
-        });
-        return;
+        }).then(function (r) { return r.ok; }).catch(function () { return false; });
       }
 
-      window.location.href = mailto(name, contact, body);
-      say("ok", "已为你打开邮件客户端，点击「发送」即可送达。<br>若没有反应，请直接写信至 <b>" +
-        SITE.email + "</b>，或致电 " + SITE.phone + "。");
+      function fallbackToMail() {
+        if (fallbackDone) return;
+        fallbackDone = true;
+        if (!endpoint) {
+          window.location.href = mailto(name, contact, body);
+          unlock();
+          say("ok", "已为你打开邮件客户端，点击「发送」即可送达。<br>若没有反应，请直接写信至 <b>" +
+            SITE.email + "</b>，或致电 " + SITE.phone + "。");
+          return;
+        }
+        say("warn", "正在发送…");
+        notifyByMail().then(function (ok) {
+          if (ok) return succeed();
+          unlock();
+          say("warn", "发送失败，请改用邮件：<a href=\"" + mailto(name, contact, body) +
+            '" style="text-decoration:underline">' + SITE.email + "</a>，或致电 " + SITE.phone + "。");
+        });
+      }
+
+      if (relay) {
+        if (btn) btn.disabled = true;
+        say("warn", "正在发送…");
+        relaySend(relay, { name: name, contact: contact, body: body, page: location.pathname })
+          .then(function (ok) {
+            if (!ok) return fallbackToMail();
+            succeed();
+            notifyByMail();          // 已入库；邮件只作即时提醒，失败不影响结果
+          });
+        return;
+      }
+      fallbackToMail();
+    });
+  }
+
+  /* 手机端折叠「典型业绩」：窄屏默认收起，点按钮展开；桌面端按钮隐藏且不收起 */
+  function initCred() {
+    var wrap = $("#cred-wrap"), btn = $("#cred-toggle");
+    if (!wrap || !btn) return;
+    var mq = window.matchMedia ? window.matchMedia("(max-width: 640px)") : null;
+    function label(collapsed) {
+      var t = btn.querySelector(".ct-t");
+      if (t) t.textContent = collapsed ? "展开全部业绩" : "收起业绩";
+    }
+    function apply() {
+      var small = !!(mq && mq.matches);
+      if (small) wrap.classList.add("is-collapsed");
+      else wrap.classList.remove("is-collapsed");
+      btn.setAttribute("aria-expanded", small ? "false" : "true");
+      label(small);
+    }
+    apply();
+    if (mq && mq.addEventListener) mq.addEventListener("change", apply);
+    btn.addEventListener("click", function () {
+      var collapsed = wrap.classList.toggle("is-collapsed");
+      btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      label(collapsed);
     });
   }
 
   /* ---------------- 启动 ---------------- */
+
   function init() {
     if (DEEP.m && KB.modules.some(function (m) { return m.id === DEEP.m; })) state.module = DEEP.m;
     boot();
@@ -743,6 +822,7 @@
     initScrollNav();
     initPortrait();
     initForm();
+    initCred();
 
     var tabs = $("#mod-tabs");
     if (tabs) {
