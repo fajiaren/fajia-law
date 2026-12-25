@@ -1,7 +1,7 @@
 /* ==========================================================================
-   法家人 · 全站增强模块 v1
+   法家人 · 全站增强模块 v2
    - 留言直达邮箱（formsubmit 转发，不依赖访客邮件客户端）
-   - 网站访问统计（不蒜子，零注册；仅统计，不收集个人信息）
+   - 页脚收录说明（不再加载第三方不蒜子：口径不可靠且与学员站不可比）
    - 全局返回顶部悬浮按钮（文章页已有文内回顶则跳过）
    - 文章页一键分享（微信 / 复制链接 / 微博）
    加载方式：由 app.js / academy.js / legal-tools.js / article.js 尾部的引导器加载
@@ -19,18 +19,12 @@
      若存在则走 fetch(JSON POST)，失败自动回退 mailto。 */
   window.FAJIA_MESSAGE_ENDPOINT = "https://formsubmit.co/ajax/xiaowuji1357@163.com";
 
-  /* ---------------- 2. 访问统计（不蒜子）----------------
-     只统计站点 PV/UV 与本页浏览数，不记录 IP 或任何个人身份信息。
-     计数显示在页脚；脚本加载失败也不影响页面。 */
+  /* ---------------- 2. 页脚收录说明 ----------------
+     公开站是 GitHub Pages 静态站，原先展示的第三方不蒜子计数口径不可靠、也无法与
+     学员站自有云库统计对比，因此改为展示真实的收录规模：
+     首页有 data.js（window.KB）时写“X 篇实务文章 · Y 个主题合集”；
+     文章页不加载 data.js，显示固定说明。 */
   function initStats() {
-    var hosts = ["busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"];
-    var s = document.createElement("script");
-    s.src = "https://" + hosts[0];
-    s.async = true;
-    var done = false;
-    s.onload = function () { done = true; };
-    document.head.appendChild(s);
-
     function footer() {
       return document.querySelector(".foot") || document.querySelector(".ac-foot") ||
              document.querySelector(".t-foot") || document.querySelector("footer");
@@ -42,9 +36,14 @@
       var box = document.createElement("div");
       box.id = "fajia-stats";
       box.setAttribute("style", "text-align:center;font-size:12px;line-height:1.9;opacity:.6;margin-top:14px;letter-spacing:.02em");
-      box.innerHTML = '本站访问 <span id="busuanzi_value_site_pv">—</span> 次 · ' +
-                      '访客 <span id="busuanzi_value_site_uv">—</span> 位' +
-                      (isArticle ? ' · 本文阅读 <span id="busuanzi_value_page_pv">—</span> 次' : '');
+      var t = "公益法律知识库 · 内容持续更新";
+      try {
+        if (window.KB && window.KB.stats && window.KB.stats.articles) {
+          t = "已收录 " + window.KB.stats.articles + " 篇实务文章 · " +
+              window.KB.stats.albums + " 个主题合集 · 持续更新";
+        }
+      } catch (e) { }
+      box.textContent = t;
       f.appendChild(box);
     }
     if (document.readyState === "loading") {
@@ -175,7 +174,8 @@
     return el ? (el.textContent || "").replace(/\s+/g, " ").trim() : "";
   }
   function initSEO() {
-    if (document.querySelector('link[rel="canonical"][data-fj-seo]')) return;
+    /* 页面已静态输出 canonical 时不再动态注入（避免重复标签） */
+    if (document.querySelector('link[rel="canonical"]')) return;
     var head = document.head;
 
     var link = document.createElement("link");

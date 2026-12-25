@@ -400,7 +400,7 @@
   var sc = document.createElement("script");
   var self = document.currentScript && document.currentScript.src;
   var base = self && /\/assets\//.test(self) ? self.slice(0, self.lastIndexOf("/") + 1) : "assets/";
-  sc.src = base + "enhance.js?v=1";
+  sc.src = base + "enhance.js?v=2";
   sc.async = false;
   document.head.appendChild(sc);
 })();

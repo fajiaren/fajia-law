@@ -90,6 +90,9 @@
     setText("#t-total", st.articles);
     setText("#s-albums", st.albums);
     setText("#s-templates", 18);
+    setText("#lede-articles", st.articles);
+    setText("#lede-templates", 18);
+    setText("#about-albums", st.albums);
     setText("#s-years", (st.since && st.until) ? (Number(st.until) - Number(st.since) + 1) : 3);
     setText("#year", new Date().getFullYear());
   }
@@ -787,7 +790,7 @@
   var sc = document.createElement("script");
   var self = document.currentScript && document.currentScript.src;
   var base = self && /\/assets\//.test(self) ? self.slice(0, self.lastIndexOf("/") + 1) : "assets/";
-  sc.src = base + "enhance.js?v=1";
+  sc.src = base + "enhance.js?v=2";
   sc.async = false;
   document.head.appendChild(sc);
 })();
