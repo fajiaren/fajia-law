@@ -266,7 +266,7 @@
       : '<p class="empty-note">没有匹配的文章。换个更短的关键词试试，例如「竞业」「外包」「仲裁」。</p>';
   }
 
-  /* ---------------- 年度刊汇（文章区置顶） ---------------- */
+  /* ---------------- 法家汇编（文章区置顶） ---------------- */
   function renderPin() {
     var box = $("#pin-list");
     if (!box) return;
@@ -274,6 +274,14 @@
     if (!pin) { var wrap = $("#pin"); if (wrap) wrap.hidden = true; return; }
 
     var items = articlesOf(pin.albumId);
+    if (pin.title) {
+      var t = $(".pin-side b");
+      if (t) t.textContent = pin.title;
+    }
+    if (pin.en) {
+      var en = $(".pin-side i");
+      if (en) en.textContent = pin.en;
+    }
     if (pin.desc) {
       var d = $(".pin-side p");
       if (d) d.textContent = pin.desc;
@@ -288,7 +296,7 @@
             '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg>' +
             "</span></a>";
         }).join("")
-      : '<p class="empty-note" style="padding:20px">年度刊汇整理中。</p>';
+      : '<p class="empty-note" style="padding:20px">法家汇编整理中。</p>';
   }
 
   /* ---------------- 职业成就：实务论著 / 荣誉奖项 ---------------- */
@@ -342,13 +350,14 @@
     }).join("") + "</ol>";
   }
 
-  /* ---------------- 代表业绩 ---------------- */
+  /* ---------------- 案例评析：个人承办案例（法家办案） ---------------- */
   function renderCases() {
     var box = $("#case-list");
     if (!box) return;
     var list = KB.cases || [];
+    setText("#case-n", list.length ? pad(list.length) : "—");
     if (!list.length) {
-      box.innerHTML = '<p class="empty-note">办案复盘正在整理中。</p>';
+      box.innerHTML = '<p class="empty-note">案例正在整理中。</p>';
       return;
     }
     box.innerHTML = list.map(function (c) {
@@ -361,6 +370,58 @@
         '<span class="case-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>' +
         "</a>";
     }).join("");
+  }
+
+  /* ---------------- 案例评析：法家焦点（社会时事案例评析） ----------------
+     与个人承办案例并列展示：默认显示最近 6 篇，其余点击「查看全部」就地展开。
+     法家焦点不进业界模块树，只在这里展示，避免重复。 */
+  function renderFocus() {
+    var box = $("#focus-list");
+    if (!box) return;
+    var list = (KB.focus || []).slice().sort(function (a, b) {
+      return String(b.d || "").localeCompare(String(a.d || ""));
+    });
+    setText("#focus-n", list.length ? pad(list.length) : "—");
+    if (!list.length) {
+      box.innerHTML = '<p class="empty-note">法家焦点正在整理中。</p>';
+      return;
+    }
+    var TOP = 6;
+    var open = list.length <= TOP;
+    var arrow = '<span class="fi-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>';
+
+    function draw() {
+      var show = open ? list : list.slice(0, TOP);
+      var html = '<ol class="focus-list">' + show.map(function (c, i) {
+        return '<li><a class="focus-item" href="' + esc(c.k ? "a/" + c.k + ".html" : c.u) + '">' +
+          '<span class="fi-no">' + pad(i + 1) + "</span>" +
+          '<span class="fi-main"><b>' + esc(c.t) + "</b>" +
+          "<em>" + esc(c.d || "") + " · 阅读 " + (c.r || 0) + "</em></span>" +
+          arrow + "</a></li>";
+      }).join("") + "</ol>";
+      if (list.length > TOP) {
+        html += '<button class="focus-more" type="button" aria-expanded="' + (open ? "true" : "false") + '">' +
+          (open ? "收起，只看最新 " + TOP + " 篇" : "查看全部 " + list.length + " 篇 →") + "</button>";
+      }
+      box.innerHTML = html;
+      var btn = $(".focus-more", box);
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var wasOpen = open;
+          open = !open;
+          draw();
+          if (wasOpen) {
+            var head = $("#cases");
+            if (head && head.getBoundingClientRect().top < 60) {
+              var y = head.getBoundingClientRect().top + window.pageYOffset - 80;
+              try { window.scrollTo({ top: y, behavior: "smooth" }); } catch (e) { window.scrollTo(0, y); }
+            }
+          }
+        });
+      }
+    }
+
+    draw();
   }
 
   /* ---------------- 章节导航（纵向滚动） ----------------
@@ -672,6 +733,7 @@
     if (DEEP.c) openCol(DEEP.c);
     renderPin();
     renderCases();
+    renderFocus();
     renderWorks();
     renderHonors();
     initReveal();

@@ -24,7 +24,7 @@
   } catch (e) { }
 })();
 </script>
-<link rel="stylesheet" href="assets/style.css?v=42">
+<link rel="stylesheet" href="assets/style.css?v=44">
 <link rel="stylesheet" href="assets/v19.css?v=37">
 <link rel="stylesheet" href="assets/search.css?v=37">
 <link rel="stylesheet" href="assets/v22.css?v=38">
@@ -319,7 +319,7 @@
               <p class="kicker"><span class="num">02</span> 文章与观点</p>
               <h2 class="h2">按模块与合集<em>读完整套逻辑</em></h2>
                             <p class="lede">
-                共 <b id="t-total">165</b> 篇，按<strong>涉外 · 商业 · 人力 · 业界</strong>四模块、模块下再分主题合集。每篇有固定编号，在同一合集内按发表顺序递增、永久不变；同一合集可归入不同模块。年度刊汇置顶；学院讲义与课程另成一馆，见「服务与业绩」之后。
+                共 <b id="t-total">165</b> 篇，按<strong>涉外 · 商业 · 人力 · 业界</strong>四模块、模块下再分主题合集。每篇有固定编号，在同一合集内按发表顺序递增、永久不变；同一合集可归入不同模块。法家汇编置顶；学院讲义与课程另成一馆，见「服务与业绩」之后。
               </p>                 
             </div>
             <div class="search-box">
@@ -334,9 +334,9 @@
           <div class="pin" id="pin">
             <div class="pin-side">
               <span class="pin-tag">置顶</span>
-              <b>年度刊汇</b>
-              <i>ANNUAL DIGEST</i>
-              <p>一年一册：当年的新规、争点与办案复盘收在一处，适合从年末往回读。</p>
+              <b>法家汇编</b>
+              <i>FAJIA DIGEST</i>
+              <p>按专题汇编成册的文集：年度回顾、专题合辑与实务手册，陆续收录。</p>
             </div>
             <div class="pin-list" id="pin-list"></div>
           </div>
@@ -583,12 +583,21 @@
             </div>
           </div>
 
-          <div class="blk-head">
-            <h3>办案复盘</h3>
-            <span>已隐去可识别当事人信息</span>
+          <div class="blk-head" id="cases">
+            <h3>案例评析</h3>
+            <span>个人承办案例 · 社会时事评析</span>
             <i class="line" aria-hidden="true"></i>
           </div>
-          <div id="case-list"></div>
+          <div class="case-grid">
+            <div class="case-col">
+              <h4>个人承办案例 <span id="case-n">—</span></h4>
+              <div id="case-list"></div>
+            </div>
+            <div class="case-col">
+              <h4>法家焦点 · 时事评析 <span id="focus-n">—</span></h4>
+              <div id="focus-list"></div>
+            </div>
+          </div>
 
           <a class="pane-next" href="#college" data-go="3">
             <span>下一部分</span>
@@ -818,7 +827,7 @@
           </footer>
           <!-- 静态文章索引：供搜索引擎/AI 爬虫发现全站文章，默认折叠不影响界面 -->
 <details id="fj-article-index" class="fj-article-index" style="max-width:1120px;margin:0 auto;padding:0 24px 34px;font-family:var(--sans)">
-<summary style="cursor:pointer;list-style:none;text-align:center;font-size:12px;letter-spacing:.12em;color:var(--ink-4);padding:14px 0;border-top:1px solid var(--line)">文章总目录 · 共 173 篇（点开查看）</summary>
+<summary style="cursor:pointer;list-style:none;text-align:center;font-size:12px;letter-spacing:.12em;color:var(--ink-4);padding:14px 0;border-top:1px solid var(--line)">文章总目录 · 共 221 篇（点开查看）</summary>
 <div style="columns:3;column-gap:34px;margin-top:18px;font-size:12.5px;line-height:2;color:var(--ink-3)">
 <p style="break-inside:avoid;margin:0 0 6px"><b style="color:var(--pine);letter-spacing:.08em">2026</b></p>
 <a href="a/ac26d14e4f1b.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">企业名称，新规出台！| 商事资讯</a>
@@ -889,7 +898,7 @@
 <a href="a/2c088bba48c0.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">新规解读：《最高人民法院关于审理涉及刑事犯罪的民事纠纷案件若干问题的规定》（附法规概览与条款原文） | 最新资讯</a>
 <a href="a/a9f247b6f3ad.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">中资企业海外用工篇：对外投资外派用工 [Overseas Employment: Overseas Assignment for Outbound Investment]｜涉外人事指南 4</a>
 <a href="a/9cc03455f468.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">新规解读: 投资界再出重磅新规！| 商事资讯</a>
-<a href="a/604ee6181edc.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">国际新规｜中国发起签约：《联合国可转让货物单证公约》UNITED NATIONS CONVENTION ON NEGOTIABLE CARGO DOCUMENTS</a>
+<a href="a/604ee6181edc.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">涉外新规｜中国发起签约：《联合国可转让货物单证公约》UNITED NATIONS CONVENTION ON NEGOTIABLE CARGO DOCUMENTS</a>
 <a href="a/76cb283acbde.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">涉外商事交易模式：境内涉外交易 [Foreign-related Transaction Models: Foreign-invested Enterprise Transactions]｜涉外商事指南 4</a>
 <a href="a/89d508490e3d.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">个体工商户的经营｜个体刊 3</a>
 <a href="a/207ff35b707b.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">涉外民商事仲裁案件的受案与管辖 [Acceptance &amp; Jurisdiction for Foreign-Related Civil and Commercial Arbitration]｜涉外争议指南 4</a>
@@ -901,6 +910,54 @@
 <a href="a/21b891377088.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">律所实习如何“律师化”｜律师学院2</a>
 <a href="a/54b3e61f220e.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">晨读20 | 中国《民法典》之中英解读刊 [Chinese-English Annotated Commentary on the Civil Code of the People’s Republic of China]</a>
 <a href="a/3d263a9f7ca6.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">涉外商事交易模式：境外涉中交易 [Foreign-related Transaction Models: Overseas China-Related Transactions]｜涉外商事指南 5</a>
+<a href="a/c316f14be228.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">晨读21 | 中国《民法典》之中英解读刊 [Chinese-English Annotated Commentary on the Civil Code of the People’s Republic of China]</a>
+<a href="a/1cb5c7f8fcc3.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">沈海高速26死隧道火灾案：两辆大巴，两种结局，藏着两个关乎生死的劳动法问题｜法家焦点01</a>
+<a href="a/aeea12c17b34.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">AI面试、算法歧视与付费内推，人社与教育两部门出台毕业生求职新规（附应对指南）！| 人事资讯</a>
+<a href="a/257657fd6284.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">新就业形态劳动者的全链条用工指南（含认定/协议/报酬/工时/算法/伤病/纠纷） | 法家观点11</a>
+<a href="a/fc0a18eb2db7.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">晨读22 | 中国《民法典》之中英解读刊 [Chinese-English Annotated Commentary on the Civil Code of the People’s Republic of China]</a>
+<a href="a/8456c8313af7.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">首部系统规制涉企收费的规章落地，"目录外收费"和"只收费不服务"有了明码罚则（含操作指引）！| 商事资讯</a>
+<a href="a/2d43714514b2.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">42岁中国厨师倒在纽约地铁：11小时的班、一张没用上的回国机票，照出中资海外用工的三道生死关｜法家焦点02</a>
+<a href="a/54f647f362c7.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">五部门联发的工作场所制度指引与案例解读，政策首次引入育儿假、陪产假、护理假（附官方指引）！| 人事资讯</a>
+<a href="a/eec81aec7a00.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">劳务外包用工的解约｜外包刊 5</a>
+<a href="a/1499f755312d.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">晨读23 | 中国《民法典》之中英解读刊 [Chinese-English Annotated Commentary on the Civil Code of the People’s Republic of China]</a>
+<a href="a/a3abcd43f578.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">出海企业请查收，根据五份官方指引整理的出海合规指引体系（含合规决策/合规步骤/ESG指引等）｜涉外新规</a>
+<a href="a/fdd19839fe32.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">晨读24 | 中国《民法典》之中英解读刊 [Chinese-English Annotated Commentary on the Civil Code of the People’s Republic of China]</a>
+<a href="a/9a0ef0222773.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">进店五分钟被喊十次"欢迎光临"：顾客的几句吐槽，照出服务用工考核的三道法律红线｜法家焦点03</a>
+<a href="a/f2639f4450a5.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">阿里、字节、腾讯三家大厂同期调整组织架构：一张架构图背后，藏着组织调整的三道劳动法关（含组织机构调整的合规建议）｜法家焦点04</a>
+<a href="a/b16012f0c4f5.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">上厕所6分41秒被警告：你有多少如厕自由？</a>
+<a href="a/d935d7e3ed75.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">公司长不大，多半是老板太能干 | 法家管理学5</a>
+<a href="a/d88fb2208102.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">离职会上手机突然黑屏，再开机成了出厂设置：公司删员工数据，依据是公司制度？｜法家焦点05</a>
+<a href="a/0bda3007c37b.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">国家电网宣布重考事件：招聘方该如何应对招聘计划的“突变”？（附招聘变化处理指引）｜法家焦点06</a>
+<a href="a/2031beb0b4a0.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">企业职工年休假的全流程休假指南（含资格/天数/工资/安排/折算/无休/结算）｜法家观点12</a>
+<a href="a/385726e40770.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">晨读25 | 中国《民法典》之中英解读刊 [Chinese-English Annotated Commentary on the Civil Code of the People’s Republic of China]</a>
+<a href="a/89ce53c15f83.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">劲牌宣布AI转型不减员降薪：AI怎么引入、工时/工资怎么算、岗位怎么留（附AI转型用工安排指引）｜法家焦点08</a>
+<a href="a/164f5120c303.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">张雪说要请CEO：老板最该想清楚的，不是找谁，而是怎么分钱｜法家管理学6</a>
+<a href="a/ef128130e80c.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">百亿独角兽4242万财产遭前员工申请冻结：劳动争议碰上财产保全带来的启示（附前员工争议应对指引）｜法家焦点07</a>
+<a href="a/19578eaa8ee7.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">2026涉外法规年终盘点：23部新规，涵盖商事&amp;人事&amp;诉裁等各领域（附官方来源链接）｜涉外新规</a>
+<a href="a/fb84d4bc132c.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">晨读26 | 中国《民法典》之中英解读刊 [Chinese-English Annotated Commentary on the Civil Code of the People’s Republic of China]</a>
+<a href="a/a28b969d1681.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">继监管通知与典型案例后，国务院今日再出新规，各部委携手重击“外包”之痛：劳务外包的责任为什么总甩不掉？ | 法家观点13</a>
+<a href="a/c79a103e0d10.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">18家银行电话营销被罚事件：“劳动定额式考核”的管理边界在哪里？学会从"动作量"转向"有效结果"（附营销考核合规指引）｜法家焦点09</a>
+<a href="a/f656e930d939.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">个体工商户的退出（注销/死亡/歇业/转手/转型/吊销/撤销/经营异常/责令关闭等情形）｜个体刊 5</a>
+<a href="a/434edd3a7cab.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">晨读27 | 中国《民法典》之中英解读刊 [Chinese-English Annotated Commentary on the Civil Code of the People’s Republic of China]</a>
+<a href="a/8940ead659fa.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">周六在家猝死案&amp;上班送娃车祸案：谈谈工伤认定中的“上下班途中”“工作原因”“人道主义协议”（附工伤认定指引）｜法家焦点10</a>
+<a href="a/9294fb5511b5.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">晨读28 | 中国《民法典》之中英解读刊 [Chinese-English Annotated Commentary on the Civil Code of the People’s Republic of China]</a>
+<a href="a/64e953bdbc5d.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">涉外民商事案件的司法协助：跨境送达&amp;取证&amp;执行 [Judicial Assistance in Foreign-Related Civil and Commercial Cases]｜涉外争议指南 5</a>
+<a href="a/c55828ce5010.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">阅文把汇报压到三层：扁平化真正要瞄准的，不是中间层，是"谁说了算"｜法家管理学7</a>
+<a href="a/cbeefc2c937a.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">名创优品"分层社保"事件：社保欠缴的6笔账——兼谈加盟商模式免除社保/按工龄分层/员工弃保承诺的可行性（附社保合规指引）｜法家焦点12</a>
+<a href="a/0067796a4490.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">被领导叫了五年“乖宝”&amp;在三人群里八卦同事：赔了8000和3000，职场话怎么说才不越界（附职场言行边界指引）｜法家焦点13</a>
+<a href="a/47e7e8eca443.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">迟到100余次折算旷工辞退案：迟到和旷工差在哪、如何折算转换、处罚梯度怎么设、容忍到哪一步才能开除（附迟到处理指引）｜法家焦点11</a>
+<a href="a/bc7dae22e837.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">23万工作跳槽录用通知被撤案：法院判赔8.9万：录用通知能撤回不、赔偿怎么算、候选人有权提签约异议吗？（附offer管理指引）｜法家焦点14</a>
+<a href="a/8a3ad1ccb681.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">重磅新规解读：最高法《涉外民事关系法律适用法解释（三）》，覆盖19类合同案件准据法（附法规原文与答记者问）！｜涉外新规</a>
+<a href="a/6dc69e3bda9b.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">晨读29 | 中国《民法典》之中英解读刊 [Chinese-English Annotated Commentary on the Civil Code of the People’s Republic of China]</a>
+<a href="a/9d58e6007d5b.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">最高检公布劳动欠薪追究罪责的4件典型案例：劳动者的4条讨薪路径（附欠薪追索指引）｜法家观点14</a>
+<a href="a/21e69923ace7.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">跨境收付最新指引（含汇发53号/8部门一件事/跨境支付通）｜涉外新规</a>
+<a href="a/89e78b8afe85.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">晨读30 | 中国《民法典》之中英解读刊 [Chinese-English Annotated Commentary on the Civil Code of the People’s Republic of China]</a>
+<a href="a/77dea3d43063.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">海外华人遇袭遇害事件的“6+18”民事索赔指南：6类赔偿责任方+18类赔偿项目｜涉外争议指南 6</a>
+<a href="a/fcf4197eb1f2.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">美特斯邦威被曝欠薪&amp;补偿打折事件：工资能不能按最低标准发？经济补偿N能不能打折发放？（附欠薪与补偿追索指引）｜法家焦点15</a>
+<a href="a/a5a167527ec5.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">【附实习伤亡维权指引】17岁职校生实习结束离世事件：在校生实习受伤，为什么有人认定工伤、有人只能自己承担？｜法家焦点18</a>
+<a href="a/2c863bb4beda.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">人事管理制度/员工手册范本 | 人事文本10</a>
+<a href="a/a70e0bec5232.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">央视起底“社保挂靠代缴”事件：2600元月工资流水/399元办个体户等，挂靠方白缴、帮缴反向用工责任（附参保真实性自查指引）｜法家焦点17</a>
+<a href="a/2c1b041f3f5c.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">屈臣氏员工自费冲业绩事件：“不扣工资只施压”的KPI合法吗？“禁止变相强迫自费”成立吗？（附绩效考核指引）｜法家焦点16</a>
 <p style="break-inside:avoid;margin:0 0 6px"><b style="color:var(--pine);letter-spacing:.08em">2025</b></p>
 <a href="a/303ffb05c852.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">【商事法】公司刊1 | 有限公司的组织架构 —— 股东会</a>
 <a href="a/a5e84e319645.html" style="display:block;color:var(--ink-3);text-decoration:none;break-inside:avoid">【人事法】劳动刊1 | 单位用人第一步 —— 招聘</a>
@@ -1018,6 +1075,6 @@
 
 <script src="data.js?v=37"></script>
 <script src="assets/library.js?v=32"></script>
-<script src="assets/app.js?v=31"></script>
+<script src="assets/app.js?v=33"></script>
 </body>
 </html>
